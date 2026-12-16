@@ -1,0 +1,995 @@
+module weedmod_cxnfu
+{
+	imports
+	{
+		Base
+	}
+
+	/*************************************************************
+	 * SEMILLAS Y PLANTAS
+	 *************************************************************/
+	
+	item WeedSeeds
+	{
+		DisplayName = Semillas de Cannabis,
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 0.01,
+		Icon = WeedSeeds,
+		WorldStaticModel = WeedSeeds_Ground,
+		CanBeEquipped = Primary,
+		PutInSound = PutSeedsInBag,
+		Tags = Seed;Hydroponics,
+		SeedName = WeedPlant,
+		SeedType = WeedPlant,
+		SeedDescription = Planta cannabis. Requiere agua y luz. Cosecha en 14 días.,
+		Plant = WeedPlant,
+		GrowTime = 140,
+		WaterLvl = 70,
+		WaterLvlMax = 100,
+		WaterNeeded = 50,
+		FarmingXP = 3,
+		HarvestXP = 5,
+		HarvestItem = WeedWetBud,
+		HarvestCount = 4,
+		HarvestMinCount = 2,
+		MinLevel = 0,
+		BadMonths = 11;12;1;2,
+		GoodMonths = 4;5;6;7;8;9,
+		BestMonths = 5;6;7;8,
+		SowMonth = 3;4;5,
+		HarvestMonth = 9;10;11,
+		RotTime = 7200,
+		IsSeed = TRUE,
+	}
+
+	item WeedPlant
+	{
+		DisplayName = Planta de Cannabis,
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 0.5,
+		Icon = WeedPlant,
+		WorldStaticModel = WeedPlant_Ground,
+		CanBeEquipped = Primary,
+		Tags = Plant;WeedPlant,
+		IsPlant = TRUE,
+	}
+
+	/*************************************************************
+	 * COSECHA Y SECADO
+	 *************************************************************/
+	
+	item WeedWetBud
+	{
+		DisplayName = Cogollo Húmedo,
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 0.05,
+		Icon = WeedWetBud,
+		WorldStaticModel = WeedWetBud_Ground,
+		CanBeEquipped = Primary,
+		Tags = WetBud;WeedMaterial,
+		RotTime = 240,
+		UnhappyChange = -5,
+		StressChange = -10,
+	}
+
+	item WeedDryBud
+	{
+		DisplayName = Cogollo Seco,
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 0.03,
+		Icon = WeedDryBud,
+		WorldStaticModel = WeedDryBud_Ground,
+		CanBeEquipped = Primary,
+		Tags = DryBud;WeedMaterial;Smokable,
+		RotTime = 7200,
+		UnhappyChange = -10,
+		StressChange = -20,
+	}
+
+	/*************************************************************
+	 * PRODUCTOS FINALES - FUMABLES
+	 *************************************************************/
+	
+	item WeedJoint
+	{
+		DisplayName = Porro,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.02,
+		Icon = WeedJoint,
+		WorldStaticModel = WeedJoint_Ground,
+		CanBeEquipped = Primary,
+		Tags = Joint;Smokable;WeedProduct,
+		UseDelta = 0.1,
+		MaxUseDelta = 1.0,
+		SmokeTime = 60,
+		OnSmoke = WeedMod_OnSmokeJoint,
+		UnhappyChange = -15,
+		StressChange = -30,
+		FatigueChange = 0.15,
+		HungerChange = 8,
+		PainReduction = 15,
+		ThirstChange = -5,
+	}
+
+	item WeedBlunt
+	{
+		DisplayName = Blunt,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.03,
+		Icon = WeedBlunt,
+		WorldStaticModel = WeedBlunt_Ground,
+		CanBeEquipped = Primary,
+		Tags = Blunt;Smokable;WeedProduct,
+		UseDelta = 0.08,
+		MaxUseDelta = 1.0,
+		SmokeTime = 90,
+		OnSmoke = WeedMod_OnSmokeBlunt,
+		UnhappyChange = -20,
+		StressChange = -40,
+		FatigueChange = 0.2,
+		HungerChange = 12,
+		PainReduction = 20,
+		ThirstChange = -8,
+	}
+
+	item WeedSpliff
+	{
+		DisplayName = Spliff (Tabaco + Cannabis),
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.025,
+		Icon = WeedSpliff,
+		WorldStaticModel = WeedSpliff_Ground,
+		CanBeEquipped = Primary,
+		Tags = Spliff;Smokable;WeedProduct;Tobacco,
+		UseDelta = 0.1,
+		MaxUseDelta = 1.0,
+		SmokeTime = 70,
+		OnSmoke = WeedMod_OnSmokeSpliff,
+		UnhappyChange = -10,
+		StressChange = -25,
+		FatigueChange = 0.1,
+		HungerChange = 6,
+		PainReduction = 10,
+		ThirstChange = -4,
+	}
+
+	/*************************************************************
+	 * BONGS Y PIPAS
+	 *************************************************************/
+	
+	item WeedBong
+	{
+		DisplayName = Bong de Vidrio,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.8,
+		Icon = WeedBong,
+		WorldStaticModel = WeedBong_Ground,
+		CanBeEquipped = Primary,
+		Tags = Bong;SmokingDevice;WeedProduct,
+		UseDelta = 0.05,
+		MaxUseDelta = 1.0,
+		RequiresItem = WeedDryBud,
+		ConsumeItem = WeedDryBud,
+		ConsumeAmount = 0.5,
+		SmokeTime = 30,
+		OnSmoke = WeedMod_OnSmokeBong,
+		UnhappyChange = -25,
+		StressChange = -50,
+		FatigueChange = 0.3,
+		HungerChange = 15,
+		PainReduction = 30,
+		ThirstChange = -10,
+	}
+
+	item WeedPipe
+	{
+		DisplayName = Pipeta de Cristal,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.15,
+		Icon = WeedPipe,
+		WorldStaticModel = WeedPipe_Ground,
+		CanBeEquipped = Primary,
+		Tags = Pipe;SmokingDevice;WeedProduct,
+		UseDelta = 0.07,
+		MaxUseDelta = 1.0,
+		RequiresItem = WeedDryBud,
+		ConsumeItem = WeedDryBud,
+		ConsumeAmount = 0.3,
+		SmokeTime = 25,
+		OnSmoke = WeedMod_OnSmokePipe,
+		UnhappyChange = -18,
+		StressChange = -35,
+		FatigueChange = 0.2,
+		HungerChange = 10,
+		PainReduction = 18,
+		ThirstChange = -6,
+	}
+
+	item WeedVaporizer
+	{
+		DisplayName = Vaporizador Portátil,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.3,
+		Icon = WeedVaporizer,
+		WorldStaticModel = WeedVaporizer_Ground,
+		CanBeEquipped = Primary,
+		Tags = Vaporizer;SmokingDevice;WeedProduct;Electronic,
+		UseDelta = 0.04,
+		MaxUseDelta = 1.0,
+		RequiresItem = WeedDryBud,
+		ConsumeItem = WeedDryBud,
+		ConsumeAmount = 0.2,
+		SmokeTime = 20,
+		OnSmoke = WeedMod_OnSmokeVape,
+		UnhappyChange = -22,
+		StressChange = -45,
+		FatigueChange = 0.25,
+		HungerChange = 12,
+		PainReduction = 25,
+		ThirstChange = -5,
+	}
+
+	/*************************************************************
+	 * COMESTIBLES
+	 *************************************************************/
+	
+	item WeedBrownie
+	{
+		DisplayName = Brownie de Cannabis,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.15,
+		Icon = WeedBrownie,
+		WorldStaticModel = WeedBrownie_Ground,
+		CanBeEquipped = Primary,
+		Tags = Edible;WeedProduct;Baked,
+		HungerChange = -25,
+		UnhappyChange = -30,
+		StressChange = -50,
+		FatigueChange = 0.4,
+		PainReduction = 35,
+		ThirstChange = 5,
+		Calories = 350,
+		Carbohydrates = 45,
+		Lipids = 15,
+		Proteins = 4,
+		BaseHunger = -25,
+		EatTime = 30,
+		OnEat = WeedMod_OnEatEdible,
+		ReplaceOnUse = EmptyContainer,
+	}
+
+	item WeedCookie
+	{
+		DisplayName = Galleta de Cannabis,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.05,
+		Icon = WeedCookie,
+		WorldStaticModel = WeedCookie_Ground,
+		CanBeEquipped = Primary,
+		Tags = Edible;WeedProduct;Baked,
+		HungerChange = -12,
+		UnhappyChange = -15,
+		StressChange = -25,
+		FatigueChange = 0.2,
+		PainReduction = 18,
+		ThirstChange = 3,
+		Calories = 150,
+		Carbohydrates = 20,
+		Lipids = 7,
+		Proteins = 2,
+		BaseHunger = -12,
+		EatTime = 15,
+		OnEat = WeedMod_OnEatEdible,
+		ReplaceOnUse = EmptyContainer,
+	}
+
+	item WeedGummy
+	{
+		DisplayName = Gomita de THC (10mg),
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.01,
+		Icon = WeedGummy,
+		WorldStaticModel = WeedGummy_Ground,
+		CanBeEquipped = Primary,
+		Tags = Edible;WeedProduct;Candy;Microdose,
+		HungerChange = -2,
+		UnhappyChange = -8,
+		StressChange = -15,
+		FatigueChange = 0.1,
+		PainReduction = 10,
+		ThirstChange = 1,
+		Calories = 15,
+		Carbohydrates = 3,
+		Lipids = 0,
+		Proteins = 0,
+		BaseHunger = -2,
+		EatTime = 5,
+		OnEat = WeedMod_OnEatEdible,
+		ReplaceOnUse = EmptyContainer,
+	}
+
+	item WeedButter
+	{
+		DisplayName = Mantequilla de Cannabis (Cannabutter),
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.25,
+		Icon = WeedButter,
+		WorldStaticModel = WeedButter_Ground,
+		CanBeEquipped = Primary,
+		Tags = Edible;WeedProduct;Ingredient;Cooking,
+		HungerChange = -5,
+		UnhappyChange = -10,
+		StressChange = -20,
+		FatigueChange = 0.15,
+		PainReduction = 12,
+		ThirstChange = 2,
+		Calories = 200,
+		Carbohydrates = 0,
+		Lipids = 22,
+		Proteins = 1,
+		BaseHunger = -5,
+		EatTime = 10,
+		OnEat = WeedMod_OnEatEdible,
+		ReplaceOnUse = EmptyContainer,
+	}
+
+	item WeedOil
+	{
+		DisplayName = Aceite de Cannabis,
+		DisplayCategory = Food,
+		Type = Normal,
+		Weight = 0.1,
+		Icon = WeedOil,
+		WorldStaticModel = WeedOil_Ground,
+		CanBeEquipped = Primary,
+		Tags = Edible;WeedProduct;Ingredient;Cooking;Liquid,
+		HungerChange = -3,
+		UnhappyChange = -8,
+		StressChange = -15,
+		FatigueChange = 0.1,
+		PainReduction = 10,
+		ThirstChange = 1,
+		Calories = 120,
+		Carbohydrates = 0,
+		Lipids = 14,
+		Proteins = 0,
+		BaseHunger = -3,
+		EatTime = 5,
+		OnEat = WeedMod_OnEatEdible,
+	}
+
+	item WeedTea
+	{
+		DisplayName = Té de Cannabis,
+		DisplayCategory = Food,
+		Type = Food,
+		Weight = 0.4,
+		Icon = WeedTea,
+		WorldStaticModel = WeedTea_Ground,
+		CanBeEquipped = Primary,
+		Tags = Edible;WeedProduct;Drink;HotDrink,
+		HungerChange = -8,
+		ThirstChange = -30,
+		UnhappyChange = -12,
+		StressChange = -25,
+		FatigueChange = 0.25,
+		PainReduction = 15,
+		Calories = 20,
+		Carbohydrates = 4,
+		Lipids = 0,
+		Proteins = 0,
+		BaseHunger = -8,
+		EatTime = 40,
+		OnEat = WeedMod_OnEatEdible,
+		ReplaceOnUse = EmptyMug,
+	}
+
+	/*************************************************************
+	 * CONCENTRADOS
+	 *************************************************************/
+	
+	item WeedHash
+	{
+		DisplayName = Hachís,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.02,
+		Icon = WeedHash,
+		WorldStaticModel = WeedHash_Ground,
+		CanBeEquipped = Primary,
+		Tags = Hash;Concentrate;Smokable;WeedProduct,
+		UseDelta = 0.05,
+		MaxUseDelta = 1.0,
+		SmokeTime = 40,
+		OnSmoke = WeedMod_OnSmokeHash,
+		UnhappyChange = -30,
+		StressChange = -55,
+		FatigueChange = 0.35,
+		HungerChange = 20,
+		PainReduction = 40,
+		ThirstChange = -12,
+	}
+
+	item WeedRosin
+	{
+		DisplayName = Rosin (Prensado en Frío),
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.015,
+		Icon = WeedRosin,
+		WorldStaticModel = WeedRosin_Ground,
+		CanBeEquipped = Primary,
+		Tags = Rosin;Concentrate;Dab;WeedProduct,
+		UseDelta = 0.04,
+		MaxUseDelta = 1.0,
+		SmokeTime = 20,
+		OnSmoke = WeedMod_OnSmokeRosin,
+		UnhappyChange = -35,
+		StressChange = -60,
+		FatigueChange = 0.4,
+		HungerChange = 25,
+		PainReduction = 45,
+		ThirstChange = -15,
+	}
+
+	item WeedShatter
+	{
+		DisplayName = Shatter,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.01,
+		Icon = WeedShatter,
+		WorldStaticModel = WeedShatter_Ground,
+		CanBeEquipped = Primary,
+		Tags = Shatter;Concentrate;Dab;WeedProduct,
+		UseDelta = 0.03,
+		MaxUseDelta = 1.0,
+		SmokeTime = 15,
+		OnSmoke = WeedMod_OnSmokeShatter,
+		UnhappyChange = -40,
+		StressChange = -65,
+		FatigueChange = 0.45,
+		HungerChange = 30,
+		PainReduction = 50,
+		ThirstChange = -18,
+	}
+
+	/*************************************************************
+	 * EQUIPO DE CULTIVO
+	 *************************************************************/
+	
+	item WeedGrowTent
+	{
+		DisplayName = Carpa de Cultivo (Pequeña),
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 5.0,
+		Icon = WeedGrowTent,
+		WorldStaticModel = WeedGrowTent_Ground,
+		CanBeEquipped = Primary,
+		Tags = GrowTent;FarmingEquipment;IndoorGrow,
+		CanBePlaced = TRUE,
+		PlaceMultiple = TRUE,
+		Sprite = WeedGrowTent,
+		NorthSprite = WeedGrowTent_N,
+		EastSprite = WeedGrowTent_E,
+		SouthSprite = WeedGrowTent_S,
+		WestSprite = WeedGrowTent_W,
+	}
+
+	item WeedGrowLight
+	{
+		DisplayName = Lámpara de Cultivo LED 600W,
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 2.5,
+		Icon = WeedGrowLight,
+		WorldStaticModel = WeedGrowLight_Ground,
+		CanBeEquipped = Primary,
+		Tags = GrowLight;FarmingEquipment;Electronic;IndoorGrow,
+		CanBePlaced = TRUE,
+		PlaceMultiple = TRUE,
+		Sprite = WeedGrowLight,
+	}
+
+	item WeedFan
+	{
+		DisplayName = Ventilador de Cultivo,
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 1.5,
+		Icon = WeedFan,
+		WorldStaticModel = WeedFan_Ground,
+		CanBeEquipped = Primary,
+		Tags = GrowFan;FarmingEquipment;Electronic;IndoorGrow,
+		CanBePlaced = TRUE,
+		PlaceMultiple = TRUE,
+		Sprite = WeedFan,
+	}
+
+	item WeedPot
+	{
+		DisplayName = Maceta de Tela 15L,
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 0.5,
+		Icon = WeedPot,
+		WorldStaticModel = WeedPot_Ground,
+		CanBeEquipped = Primary,
+		Tags = Pot;FarmingEquipment;Container,
+		CanBePlaced = TRUE,
+		PlaceMultiple = TRUE,
+		Capacity = 15,
+		Sprite = WeedPot,
+	}
+
+	item WeedNutrientsGrow
+	{
+		DisplayName = Nutrientes Crecimiento (Botella 1L),
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 1.2,
+		Icon = WeedNutrientsGrow,
+		WorldStaticModel = WeedNutrientsGrow_Ground,
+		CanBeEquipped = Primary,
+		Tags = Nutrients;Grow;FarmingSupply,
+		UseDelta = 0.1,
+		MaxUseDelta = 1.0,
+	}
+
+	item WeedNutrientsBloom
+	{
+		DisplayName = Nutrientes Floración (Botella 1L),
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 1.2,
+		Icon = WeedNutrientsBloom,
+		WorldStaticModel = WeedNutrientsBloom_Ground,
+		CanBeEquipped = Primary,
+		Tags = Nutrients;Bloom;FarmingSupply,
+		UseDelta = 0.1,
+		MaxUseDelta = 1.0,
+	}
+
+	item WeedPHDown
+	{
+		DisplayName = pH Down (Botella 500ml),
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 0.6,
+		Icon = WeedPHDown,
+		WorldStaticModel = WeedPHDown_Ground,
+		CanBeEquipped = Primary,
+		Tags = PHDown;FarmingSupply,
+		UseDelta = 0.05,
+		MaxUseDelta = 1.0,
+	}
+
+	item WeedPHUp
+	{
+		DisplayName = pH Up (Botella 500ml),
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 0.6,
+		Icon = WeedPHUp,
+		WorldStaticModel = WeedPHUp_Ground,
+		CanBeEquipped = Primary,
+		Tags = PHUp;FarmingSupply,
+		UseDelta = 0.05,
+		MaxUseDelta = 1.0,
+	}
+
+	/*************************************************************
+	 * HERRAMIENTAS DE PROCESAMIENTO
+	 *************************************************************/
+	
+	item WeedGrinder
+	{
+		DisplayName = Grinder de 4 Partes,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.15,
+		Icon = WeedGrinder,
+		WorldStaticModel = WeedGrinder_Ground,
+		CanBeEquipped = Primary,
+		Tags = Grinder;Tool;WeedTool,
+		ConditionMax = 50,
+		ConditionLowerChanceOneIn = 200,
+	}
+
+	item WeedRollingTray
+	{
+		DisplayName = Bandeja de Liado,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.2,
+		Icon = WeedRollingTray,
+		WorldStaticModel = WeedRollingTray_Ground,
+		CanBeEquipped = Primary,
+		Tags = RollingTray;Tool;WeedTool,
+	}
+
+	item WeedRollingPapers
+	{
+		DisplayName = Papel de Liar (Cajita 50uds),
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.03,
+		Icon = WeedRollingPapers,
+		WorldStaticModel = WeedRollingPapers_Ground,
+		CanBeEquipped = Primary,
+		Tags = RollingPapers;Consumable;WeedTool,
+		UseDelta = 0.02,
+		MaxUseDelta = 1.0,
+		Count = 50,
+	}
+
+	item WeedBluntWraps
+	{
+		DisplayName = Hojas de Blunt (Paquete 5uds),
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.05,
+		Icon = WeedBluntWraps,
+		WorldStaticModel = WeedBluntWraps_Ground,
+		CanBeEquipped = Primary,
+		Tags = BluntWraps;Consumable;WeedTool;Tobacco,
+		UseDelta = 0.2,
+		MaxUseDelta = 1.0,
+		Count = 5,
+	}
+
+	item WeedFilterTips
+	{
+		DisplayName = Filtros de Cartón (Cajita 100uds),
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.02,
+		Icon = WeedFilterTips,
+		WorldStaticModel = WeedFilterTips_Ground,
+		CanBeEquipped = Primary,
+		Tags = FilterTips;Consumable;WeedTool,
+		UseDelta = 0.01,
+		MaxUseDelta = 1.0,
+		Count = 100,
+	}
+
+	item WeedDryingRack
+	{
+		DisplayName = Secadero de Hierbas (6 Niveles),
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 3.0,
+		Icon = WeedDryingRack,
+		WorldStaticModel = WeedDryingRack_Ground,
+		CanBeEquipped = Primary,
+		Tags = DryingRack;FarmingEquipment;Processing,
+		CanBePlaced = TRUE,
+		PlaceMultiple = TRUE,
+		Sprite = WeedDryingRack,
+		Capacity = 50,
+	}
+
+	item WeedTrimScissors
+	{
+		DisplayName = Tijeras de Manicurar Curvas,
+		DisplayCategory = Farming,
+		Type = Normal,
+		Weight = 0.1,
+		Icon = WeedTrimScissors,
+		WorldStaticModel = WeedTrimScissors_Ground,
+		CanBeEquipped = Primary,
+		Tags = TrimScissors;Tool;WeedTool,
+		ConditionMax = 30,
+		ConditionLowerChanceOneIn = 150,
+	}
+
+	item WeedPress
+	{
+		DisplayName = Prensa de Rosin Neumática,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 8.0,
+		Icon = WeedPress,
+		WorldStaticModel = WeedPress_Ground,
+		CanBeEquipped = Primary,
+		Tags = RosinPress;Tool;WeedTool;Electronic;Processing,
+		CanBePlaced = TRUE,
+		PlaceMultiple = FALSE,
+		Sprite = WeedPress,
+		ConditionMax = 100,
+		ConditionLowerChanceOneIn = 500,
+	}
+
+	/*************************************************************
+	 * LOOT / CONSUMIBLES VARIOS
+	 *************************************************************/
+	
+	item WeedLighter
+	{
+		DisplayName = Encendedor Clipper,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.05,
+		Icon = WeedLighter,
+		WorldStaticModel = WeedLighter_Ground,
+		CanBeEquipped = Primary,
+		Tags = Lighter;Tool;WeedTool,
+		UseDelta = 0.01,
+		MaxUseDelta = 1.0,
+		ConditionMax = 100,
+		ConditionLowerChanceOneIn = 300,
+	}
+
+	item WeedAshtray
+	{
+		DisplayName = Cenicero de Cristal,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.3,
+		Icon = WeedAshtray,
+		WorldStaticModel = WeedAshtray_Ground,
+		CanBeEquipped = Primary,
+		Tags = Ashtray;Tool;WeedTool,
+		CanBePlaced = TRUE,
+		PlaceMultiple = TRUE,
+		Sprite = WeedAshtray,
+	}
+
+	item WeedStashJar
+	{
+		DisplayName = Frasco de Cristal Hermético (1oz),
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.2,
+		Icon = WeedStashJar,
+		WorldStaticModel = WeedStashJar_Ground,
+		CanBeEquipped = Primary,
+		Tags = StashJar;Container;WeedTool,
+		Capacity = 28,
+		CanBePlaced = TRUE,
+		PlaceMultiple = TRUE,
+		Sprite = WeedStashJar,
+	}
+
+	item WeedScale
+	{
+		DisplayName = Báscula de Precisión 0.01g,
+		DisplayCategory = Drug,
+		Type = Normal,
+		Weight = 0.15,
+		Icon = WeedScale,
+		WorldStaticModel = WeedScale_Ground,
+		CanBeEquipped = Primary,
+		Tags = Scale;Tool;WeedTool;Electronic,
+		ConditionMax = 50,
+		ConditionLowerChanceOneIn = 200,
+	}
+
+	/*************************************************************
+	 * RECETAS DE COCINA
+	 *************************************************************/
+	
+	recipe MakeWeedButter
+	{
+		WeedButter,
+		Time = 120,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=14;Butter=500;Water=200,
+		Result = WeedButter,
+		Category = Cooking,
+		Sound = Cooking,
+		OnCreate = WeedMod_OnCreateButter,
+	}
+
+	recipe MakeWeedOil
+	{
+		WeedOil,
+		Time = 90,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=7;VegetableOil=250,
+		Result = WeedOil,
+		Category = Cooking,
+		Sound = Cooking,
+		OnCreate = WeedMod_OnCreateOil,
+	}
+
+	recipe MakeWeedBrownie
+	{
+		WeedBrownie,
+		Time = 60,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedButter=100;Flour=200;Sugar=150;Egg=2;Cocoa=30;BakingPowder=5,
+		Result = WeedBrownie,
+		Category = Cooking,
+		Sound = Cooking,
+		OnCreate = WeedMod_OnCreateBrownie,
+	}
+
+	recipe MakeWeedCookie
+	{
+		WeedCookie,
+		Time = 30,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedButter=50;Flour=100;Sugar=75;Egg=1;ChocolateChips=30,
+		Result = WeedCookie,
+		Count = 6,
+		Category = Cooking,
+		Sound = Cooking,
+		OnCreate = WeedMod_OnCreateCookie,
+	}
+
+	recipe MakeWeedGummy
+	{
+		WeedGummy,
+		Time = 45,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedOil=10;Gelatin=20;FruitJuice=200;Sugar=50,
+		Result = WeedGummy,
+		Count = 20,
+		Category = Cooking,
+		Sound = Cooking,
+		OnCreate = WeedMod_OnCreateGummy,
+	}
+
+	recipe MakeWeedTea
+	{
+		WeedTea,
+		Time = 15,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=1;Water=400;TeaBag=1;Honey=10,
+		Result = WeedTea,
+		Category = Cooking,
+		Sound = Cooking,
+		OnCreate = WeedMod_OnCreateTea,
+	}
+
+	/*************************************************************
+	 * RECETAS DE FABRICACIÓN
+	 *************************************************************/
+	
+	recipe RollJoint
+	{
+		WeedJoint,
+		Time = 30,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=0.5;WeedRollingPapers=1;WeedFilterTips=1,
+		Result = WeedJoint,
+		Category = Drug,
+		Sound = Craft,
+		OnCreate = WeedMod_OnRollJoint,
+	}
+
+	recipe RollBlunt
+	{
+		WeedBlunt,
+		Time = 45,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=1.0;WeedBluntWraps=1,
+		Result = WeedBlunt,
+		Category = Drug,
+		Sound = Craft,
+		OnCreate = WeedMod_OnRollBlunt,
+	}
+
+	recipe RollSpliff
+	{
+		WeedSpliff,
+		Time = 35,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=0.4;Cigarettes=1;WeedRollingPapers=1;WeedFilterTips=1,
+		Result = WeedSpliff,
+		Category = Drug,
+		Sound = Craft,
+		OnCreate = WeedMod_OnRollSpliff,
+	}
+
+	recipe GrindWeed
+	{
+		WeedDryBud,
+		Time = 10,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedWetBud=1;WeedGrinder=1,
+		Result = WeedDryBud,
+		Count = 1,
+		Category = Drug,
+		Sound = Craft,
+		OnCreate = WeedMod_OnGrindWeed,
+	}
+
+	recipe DryWeed
+	{
+		WeedDryBud,
+		Time = 4800,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedWetBud=10;WeedDryingRack=1,
+		Result = WeedDryBud,
+		Count = 10,
+		Category = Farming,
+		Sound = Craft,
+		OnCreate = WeedMod_OnDryWeed,
+	}
+
+	recipe MakeHash
+	{
+		WeedHash,
+		Time = 120,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=28;WeedTrimScissors=1;Ice=500;Water=2000,
+		Result = WeedHash,
+		Count = 3,
+		Category = Drug,
+		Sound = Craft,
+		OnCreate = WeedMod_OnMakeHash,
+	}
+
+	recipe PressRosin
+	{
+		WeedRosin,
+		Time = 15,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=7;WeedPress=1;ParchmentPaper=1,
+		Result = WeedRosin,
+		Count = 1,
+		Category = Drug,
+		Sound = Craft,
+		OnCreate = WeedMod_OnPressRosin,
+	}
+
+	recipe MakeShatter
+	{
+		WeedShatter,
+		Time = 240,
+		NeedToBeLearn = FALSE,
+		Ingredients = WeedDryBud=28;Butane=500;WeedPress=1;ParchmentPaper=1,
+		Result = WeedShatter,
+		Count = 2,
+		Category = Drug,
+		Sound = Craft,
+		OnCreate = WeedMod_OnMakeShatter,
+		Dangerous = TRUE,
+	}
+
+	/*************************************************************
+	 * RECETAS DE EQUIPO
+	 *************************************************************/
+	
+	recipe BuildGrowTent
+	{
+		WeedGrowTent,
+		Time = 300,
+		NeedToBeLearn = FALSE,
+		Ingredients = MetalPipe=4;Tarp=2;DuctTape=1;Zipper=2,
+		Result = WeedGrowTent,
+		Category = Farming,
+		Sound = Hammering,
+		OnCreate = WeedMod_OnBuildGrowTent,
+	}
+
+	recipe BuildDryingRack
+	{
+		WeedDryingRack,
+		Time = 120,
+		NeedToBeLearn = FALSE,
+		Ingredients = WoodenPlank=6;Nails=12;Rope=2;Hammer=1,
+		Result = WeedDryingRack,
+		Category = Farming,
+		Sound = Hammering,
+		OnCreate = WeedMod_OnBuildDryingRack,
+	}
+
+}

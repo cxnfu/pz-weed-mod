@@ -1,0 +1,380 @@
+sprite {
+    name = WeedSeeds
+    texture = media/textures/items/WeedSeeds.png
+    grid = 1 1
+}
+sprite {
+    name = WeedSeeds_Ground
+    texture = media/textures/world/WeedSeeds_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPlant
+    texture = media/textures/items/WeedPlant.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPlant_Ground
+    texture = media/textures/world/WeedPlant_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedWetBud
+    texture = media/textures/items/WeedWetBud.png
+    grid = 1 1
+}
+sprite {
+    name = WeedWetBud_Ground
+    texture = media/textures/world/WeedWetBud_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedDryBud
+    texture = media/textures/items/WeedDryBud.png
+    grid = 1 1
+}
+sprite {
+    name = WeedDryBud_Ground
+    texture = media/textures/world/WeedDryBud_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedJoint
+    texture = media/textures/items/WeedJoint.png
+    grid = 1 1
+}
+sprite {
+    name = WeedJoint_Ground
+    texture = media/textures/world/WeedJoint_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedBlunt
+    texture = media/textures/items/WeedBlunt.png
+    grid = 1 1
+}
+sprite {
+    name = WeedBlunt_Ground
+    texture = media/textures/world/WeedBlunt_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedSpliff
+    texture = media/textures/items/WeedSpliff.png
+    grid = 1 1
+}
+sprite {
+    name = WeedSpliff_Ground
+    texture = media/textures/world/WeedSpliff_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedBong
+    texture = media/textures/items/WeedBong.png
+    grid = 1 1
+}
+sprite {
+    name = WeedBong_Ground
+    texture = media/textures/world/WeedBong_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPipe
+    texture = media/textures/items/WeedPipe.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPipe_Ground
+    texture = media/textures/world/WeedPipe_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedVaporizer
+    texture = media/textures/items/WeedVaporizer.png
+    grid = 1 1
+}
+sprite {
+    name = WeedVaporizer_Ground
+    texture = media/textures/world/WeedVaporizer_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedBrownie
+    texture = media/textures/items/WeedBrownie.png
+    grid = 1 1
+}
+sprite {
+    name = WeedBrownie_Ground
+    texture = media/textures/world/WeedBrownie_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedCookie
+    texture = media/textures/items/WeedCookie.png
+    grid = 1 1
+}
+sprite {
+    name = WeedCookie_Ground
+    texture = media/textures/world/WeedCookie_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGummy
+    texture = media/textures/items/WeedGummy.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGummy_Ground
+    texture = media/textures/world/WeedGummy_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedButter
+    texture = media/textures/items/WeedButter.png
+    grid = 1 1
+}
+sprite {
+    name = WeedButter_Ground
+    texture = media/textures/world/WeedButter_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedOil
+    texture = media/textures/items/WeedOil.png
+    grid = 1 1
+}
+sprite {
+    name = WeedOil_Ground
+    texture = media/textures/world/WeedOil_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedTea
+    texture = media/textures/items/WeedTea.png
+    grid = 1 1
+}
+sprite {
+    name = WeedTea_Ground
+    texture = media/textures/world/WeedTea_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedHash
+    texture = media/textures/items/WeedHash.png
+    grid = 1 1
+}
+sprite {
+    name = WeedHash_Ground
+    texture = media/textures/world/WeedHash_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedRosin
+    texture = media/textures/items/WeedRosin.png
+    grid = 1 1
+}
+sprite {
+    name = WeedRosin_Ground
+    texture = media/textures/world/WeedRosin_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedShatter
+    texture = media/textures/items/WeedShatter.png
+    grid = 1 1
+}
+sprite {
+    name = WeedShatter_Ground
+    texture = media/textures/world/WeedShatter_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGrowTent
+    texture = media/textures/tiles/WeedGrowTent.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGrowTent_N
+    texture = media/textures/tiles/WeedGrowTent_N.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGrowTent_E
+    texture = media/textures/tiles/WeedGrowTent_E.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGrowTent_S
+    texture = media/textures/tiles/WeedGrowTent_S.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGrowTent_W
+    texture = media/textures/tiles/WeedGrowTent_W.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGrowLight
+    texture = media/textures/tiles/WeedGrowLight.png
+    grid = 1 1
+}
+sprite {
+    name = WeedFan
+    texture = media/textures/tiles/WeedFan.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPot
+    texture = media/textures/tiles/WeedPot.png
+    grid = 1 1
+}
+sprite {
+    name = WeedNutrientsGrow
+    texture = media/textures/items/WeedNutrientsGrow.png
+    grid = 1 1
+}
+sprite {
+    name = WeedNutrientsGrow_Ground
+    texture = media/textures/world/WeedNutrientsGrow_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedNutrientsBloom
+    texture = media/textures/items/WeedNutrientsBloom.png
+    grid = 1 1
+}
+sprite {
+    name = WeedNutrientsBloom_Ground
+    texture = media/textures/world/WeedNutrientsBloom_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPHDown
+    texture = media/textures/items/WeedPHDown.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPHDown_Ground
+    texture = media/textures/world/WeedPHDown_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPHUp
+    texture = media/textures/items/WeedPHUp.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPHUp_Ground
+    texture = media/textures/world/WeedPHUp_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGrinder
+    texture = media/textures/items/WeedGrinder.png
+    grid = 1 1
+}
+sprite {
+    name = WeedGrinder_Ground
+    texture = media/textures/world/WeedGrinder_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedRollingTray
+    texture = media/textures/items/WeedRollingTray.png
+    grid = 1 1
+}
+sprite {
+    name = WeedRollingTray_Ground
+    texture = media/textures/world/WeedRollingTray_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedRollingPapers
+    texture = media/textures/items/WeedRollingPapers.png
+    grid = 1 1
+}
+sprite {
+    name = WeedRollingPapers_Ground
+    texture = media/textures/world/WeedRollingPapers_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedBluntWraps
+    texture = media/textures/items/WeedBluntWraps.png
+    grid = 1 1
+}
+sprite {
+    name = WeedBluntWraps_Ground
+    texture = media/textures/world/WeedBluntWraps_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedFilterTips
+    texture = media/textures/items/WeedFilterTips.png
+    grid = 1 1
+}
+sprite {
+    name = WeedFilterTips_Ground
+    texture = media/textures/world/WeedFilterTips_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedDryingRack
+    texture = media/textures/tiles/WeedDryingRack.png
+    grid = 1 1
+}
+sprite {
+    name = WeedTrimScissors
+    texture = media/textures/items/WeedTrimScissors.png
+    grid = 1 1
+}
+sprite {
+    name = WeedTrimScissors_Ground
+    texture = media/textures/world/WeedTrimScissors_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedPress
+    texture = media/textures/tiles/WeedPress.png
+    grid = 1 1
+}
+sprite {
+    name = WeedLighter
+    texture = media/textures/items/WeedLighter.png
+    grid = 1 1
+}
+sprite {
+    name = WeedLighter_Ground
+    texture = media/textures/world/WeedLighter_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedAshtray
+    texture = media/textures/tiles/WeedAshtray.png
+    grid = 1 1
+}
+sprite {
+    name = WeedAshtray_Ground
+    texture = media/textures/world/WeedAshtray_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedStashJar
+    texture = media/textures/tiles/WeedStashJar.png
+    grid = 1 1
+}
+sprite {
+    name = WeedStashJar_Ground
+    texture = media/textures/world/WeedStashJar_Ground.png
+    grid = 1 1
+}
+sprite {
+    name = WeedScale
+    texture = media/textures/items/WeedScale.png
+    grid = 1 1
+}
+sprite {
+    name = WeedScale_Ground
+    texture = media/textures/world/WeedScale_Ground.png
+    grid = 1 1
+}

@@ -1,0 +1,11 @@
+name=Weed Mod cxnfu
+id=weedmod_cxnfu
+version=1.0.0
+description=Añade cultivo, cosecha, secado, porros, bongs, comestibles de cannabis con efectos de hambre, sueño, estrés y dolor. Compatible Build 41/42 y ZombieBuddy PointView.
+author=cxnfu
+poster=poster.png
+icon=icon.png
+gameVersion=41.78.16
+minGameVersion=41.78.16
+maxGameVersion=42.99.99
+dependencies=
