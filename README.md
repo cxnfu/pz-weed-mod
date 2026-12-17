@@ -1,3 +1,17 @@
+> ## ⚠️ AVISO DEL AUTOR
+>
+> Soy cxnfu, el autor de este mod. Subo esta actualización para corregir un error importante: las tablas de botín apuntaban a un módulo equivocado y los ítems del mod **no aparecían en el juego**. Ya quedó corregido.
+>
+> Dejo claro lo que todavía falta, para que nadie se lleve una sorpresa:
+>
+> - **Las texturas de los ítems aún no están incluidas.** El mod referencia 76 texturas que todavía no termino, así que varios ítems se verán sin icono o con icono genérico. Estoy trabajando en ellas.
+> - **El mod sigue en pruebas.** Todavía no está probado al 100% dentro del juego; lo estoy puliendo con ayuda de pruebas reales.
+> - Si encuentras un error, repórtalo en los *issues* de este repositorio y lo reviso.
+>
+> Gracias por probarlo. — cxnfu
+
+---
+
 # Weed Mod cxnfu
 
 Mod completo de cannabis para **Project Zomboid Build 41 y 42**. Compatible con **ZombieBuddy** y **PointView**.
