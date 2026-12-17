@@ -171,7 +171,7 @@ function WeedMod_OnFillContainer(containerType, container)
     end
 end
 
-Events.OnFillContainer.Add(WeedMod_OnFillContainer)
+Events.OnFillContainer.Add(WeedModLog.safe("OnFillContainer", WeedMod_OnFillContainer))
 
 local zombieLoot = {
     {item = "weedmod_cxnfu.WeedJoint", chance = 8},
@@ -181,7 +181,7 @@ local zombieLoot = {
     {item = "weedmod_cxnfu.WeedGummy", chance = 3},
 }
 
-Events.OnZombieDead.Add(function(zombie)
+Events.OnZombieDead.Add(WeedModLog.safe("OnZombieDead", function(zombie))
     for _, entry in ipairs(zombieLoot) do
         if ZombRand(100) < entry.chance then
             local square = zombie:getSquare()
@@ -190,7 +190,7 @@ Events.OnZombieDead.Add(function(zombie)
             end
         end
     end
-end)
+end))
 
 local vehicleLoot = {
     GloveBox = {
@@ -206,7 +206,7 @@ local vehicleLoot = {
     },
 }
 
-Events.OnVehicleCreated.Add(function(vehicle)
+Events.OnVehicleCreated.Add(WeedModLog.safe("OnVehicleCreated", function(vehicle))
     local script = vehicle:getScript()
     if not script then return end
     local name = script:getName()
@@ -219,7 +219,7 @@ Events.OnVehicleCreated.Add(function(vehicle)
     if container and container:getContainer() then
         WeedMod_AddLoot("Trunk", container:getContainer())
     end
-end)
+end))
 
 function WeedMod_IsCompatibleWithZombieBuddy()
     return getActivatedMods():contains("ZombieBuddy") or getActivatedMods():contains("PointView")

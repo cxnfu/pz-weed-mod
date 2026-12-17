@@ -12,6 +12,15 @@
 
 ---
 
+## Registro de errores (logs)
+
+El mod guarda un registro de sus errores para poder revisarlos y corregirlos:
+
+- Archivo **`weedmod_cxnfu_errors.log`** en tu carpeta `Zomboid` (ejemplo: `C:\Users\TuUsuario\Zomboid\weedmod_cxnfu_errors.log`).
+- Los mismos errores aparecen en la consola del juego (`console.txt`) con la etiqueta `[WeedMod_cxnfu][ERROR]`.
+
+Si el mod te marca un error, adjunta ese archivo `weedmod_cxnfu_errors.log` en los *issues* de este repositorio y lo reviso.
+
 # Weed Mod cxnfu
 
 Mod completo de cannabis para **Project Zomboid Build 41 y 42**. Compatible con **ZombieBuddy** y **PointView**.
