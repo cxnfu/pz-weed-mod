@@ -4,7 +4,7 @@
 >
 > Dejo claro lo que todavía falta, para que nadie se lleve una sorpresa:
 >
-> - **Las texturas de los ítems aún no están incluidas.** El mod referencia 76 texturas que todavía no termino, así que varios ítems se verán sin icono o con icono genérico. Estoy trabajando en ellas.
+- **Las texturas de los Ã­tems ya estÃ¡n incluidas.** Las 76 texturas que referencia el mod ya estÃ¡n terminadas y dentro del repositorio.
 > - **El mod sigue en pruebas.** Todavía no está probado al 100% dentro del juego; lo estoy puliendo con ayuda de pruebas reales.
 > - Si encuentras un error, repórtalo en los *issues* de este repositorio y lo reviso.
 >
