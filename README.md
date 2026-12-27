@@ -87,11 +87,17 @@ Los efectos disminuyen con uso frecuente. Se recupera progresivamente con abstin
 
 ## 📥 Instalación
 ```bash
-# 1. Copia la carpeta del mod
-cp -r weedmod_cxnfu/ ~/Zomboid/Mods/
+# 1. Crea la carpeta del mod dentro de Mods
+mkdir -p ~/Zomboid/Mods/weedmod_cxnfu/
 
-# 2. Activa en el menú Mods del juego
-# 3. Nueva partida o carga existente (compatible con saves)
+# 2. Copia DENTRO de esa carpeta el contenido de este repositorio
+#    (la carpeta media/ y los archivos mod.info, icon.png y poster.png)
+cp -r media mod.info icon.png poster.png ~/Zomboid/Mods/weedmod_cxnfu/
+
+# Debe quedar así: ~/Zomboid/Mods/weedmod_cxnfu/mod.info junto a media/
+
+# 3. Activa el mod en el menú Mods del juego
+# 4. Nueva partida o carga existente (compatible con saves)
 ```
 
 ---
@@ -110,7 +116,6 @@ cp -r weedmod_cxnfu/ ~/Zomboid/Mods/
 
 ## 📁 Estructura del Mod
 ```
-weedmod_cxnfu/
 ├── mod.info           # Metadatos PZ
 ├── poster.png         # Imagen Steam Workshop
 ├── icon.png           # Icono del mod
