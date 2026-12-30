@@ -1,0 +1,394 @@
+module Base
+{
+	/*************************************************************
+	 * RECETAS BUILD 42 (craftRecipe) - Weed Mod cxnfu
+	 * Migradas del formato legacy de B41 (bloques recipe), que
+	 * B42.23 rechaza: sus claves ya no se pueden asignar en un
+	 * bloque recipe (97 errores Recipe.Load en el log).
+	 * Mismos inputs, outputs y cantidades que las legacy, que se
+	 * quedan en la raiz del mod (media/scripts/items.txt) para B41.
+	 * Conversiones puntuales, documentadas:
+	 *  - Agua: el legacy la media en ml y en B42 el agua es
+	 *    fluido en litros (-fluid): 200 -> 0.2, 400 -> 0.4,
+	 *    2000 -> 2.0.
+	 *  - Cogollo fraccionado (0.5 y 0.4): en B42 los items sin
+	 *    UseDelta se cuentan enteros; queda en 1 cogollo.
+	 *  - Nombres actuales B42: Cocoa -> Base.CocoaPowder,
+	 *    TeaBag -> Base.Teabag2, WoodenPlank -> Base.Plank.
+	 *  - Harina y huevo van por tags (tags[base:flour] y
+	 *    tags[base:egg]), igual que las recetas vanilla de B42.
+	 *  - La categoria 'Drug' no existe en B42: esas recetas van
+	 *    en Miscellaneous (ahi va la vanilla RollACigarette).
+	 *  - El sonido no tiene campo en craftRecipe: lo define la
+	 *    timedAction. La marca de peligrosidad de MakeShatter
+	 *    no tiene equivalente en B42 y se omite.
+	 *  - Ninguna de las 16 habia que aprenderla: el campo de
+	 *    aprendizaje se omite (en B42 va en false por defecto).
+	 *  - El OnCreate legacy solo otorgaba XP; en B42 se enlaza
+	 *    con la misma funcion via WeedModRecipeCode (ver
+	 *    WeedMod_Shared.lua), con la firma de B42
+	 *    (craftRecipeData, character).
+	 * Segunda correccion (log 2026-12-30_02-52, WorldDictionaryException
+	 * en MakeWeedButter): en B42 toda linea -fluid debe ir precedida
+	 * de su linea contenedora con cantidad 1 (patron vanilla en las
+	 * 25 lineas -fluid de recipes_baking/cooking/lightsources:
+	 * 'item 1 [*]' o el contenedor concreto, p. ej. MakePieDough y
+	 * PlacePastaInSaucepan2). Sin ella, el parser exige cantidad 1
+	 * en la linea anterior y la carga del mundo se cae.
+	 * Mapeos y re-escalas de esta segunda correccion, verificados
+	 * contra los scripts de items de la instalacion:
+	 *  - Butter 500 -> item 1 [Base.Butter]: en B42 la mantequilla
+	 *    es item de comida entero (items/food.txt), sin usos; las
+	 *    500 unidades eran de drenable B41. Vanilla MakePieDough
+	 *    usa 1 barra por tanda.
+	 *  - FruitJuice -> -fluid 0.2 [JuiceFruitpunch] con item 1 [*]:
+	 *    Base.FruitJuice no existe; el fluido JuiceFruitpunch si
+	 *    (generated/fluids_Beverages.txt). 200 ml -> 0.2 L, misma
+	 *    conversion que el agua.
+	 *  - Gelatin: Base.Gelatin no existe en B42 ni hay gelificante
+	 *    comestible equivalente: ingrediente retirado de
+	 *    MakeWeedGummy (solo ese).
+	 *  - BakingPowder -> Base.BakingSoda (items/drainable.txt):
+	 *    el polvo de hornear de B42; misma cantidad de usos (5).
+	 *  - Cigarettes -> Base.CigaretteSingle (items/food.txt):
+	 *    el cigarro suelto de B42, 1 pieza.
+	 *  - ParchmentPaper -> Base.RicePaper (items/food.txt): la
+	 *    hoja de papel comestible de B42, 1 pieza.
+	 *  - Butane 500 -> item 20 [Base.LighterFluid]
+	 *    (items/drainable.txt, UseDelta 0.05): el solvente
+	 *    inflamable de B42; 20 usos = 1 botella llena.
+	 *  - Zipper -> Base.Twine (items/drainable.txt, tag
+	 *    base:binding): 2 usos de cordel para cerrar la carpa;
+	 *    B42 no tiene cierres/cremalleras como item.
+	 * Tercera correccion (log 2026-12-30_03-38, reprueba en mundo):
+	 * quedaban 2 Invalid input en PostWorldDictionaryInit.
+	 *  - VegetableOil -> Base.OilVegetable: Base.VegetableOil NO
+	 *    existe en B42; el aceite vegetal real es OilVegetable
+	 *    (generated/items/food.txt, item OilVegetable, FoodType =
+	 *    Oil, tags base:oil). Cantidad 250 sin cambio: es la misma
+	 *    cantidad legacy, en unidades de porcion de comida, como
+	 *    el Sugar 150 de este mismo archivo.
+	 *  - Ice: retirado de MakeHash (solo ese ingrediente). En
+	 *    B42.23 NO existe ningun item de hielo: buscado en todos
+	 *    los scripts de items vanilla (food, normal, drainable,
+	 *    container, moveable, weapon, clothing, literature y
+	 *    radio; solo hay IceAxe, IcePick y los Icecream). El hash
+	 *    conserva su -fluid 2.0 [Water]; el frio del hielo se
+	 *    pierde como requisito, documentado aqui.
+	 *************************************************************/
+
+	craftRecipe MakeWeedButter
+	{
+		timedAction = MixingBowl,
+		time = 120,
+		category = Cooking,
+		Tags = AnySurfaceCraft;Cooking,
+		OnCreate = WeedModRecipeCode.OnCreate.MakeWeedButter,
+		inputs
+		{
+			item 14 [weedmod_cxnfu.WeedDryBud],
+			item 1 [Base.Butter],
+			item 1 [*],
+			-fluid 0.2 [Water],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedButter,
+		}
+	}
+
+	craftRecipe MakeWeedOil
+	{
+		timedAction = MixingBowl,
+		time = 90,
+		category = Cooking,
+		Tags = AnySurfaceCraft;Cooking,
+		OnCreate = WeedModRecipeCode.OnCreate.MakeWeedOil,
+		inputs
+		{
+			item 7 [weedmod_cxnfu.WeedDryBud],
+			item 250 [Base.OilVegetable],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedOil,
+		}
+	}
+
+	craftRecipe MakeWeedBrownie
+	{
+		timedAction = MixingBowl,
+		time = 60,
+		category = Cooking,
+		Tags = AnySurfaceCraft;Cooking,
+		OnCreate = WeedModRecipeCode.OnCreate.MakeWeedBrownie,
+		inputs
+		{
+			item 100 [weedmod_cxnfu.WeedButter],
+			item 200 tags[base:flour],
+			item 150 [Base.Sugar],
+			item 2 tags[base:egg],
+			item 30 [Base.CocoaPowder],
+			item 5 [Base.BakingSoda],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedBrownie,
+		}
+	}
+
+	craftRecipe MakeWeedCookie
+	{
+		timedAction = MixingBowl,
+		time = 30,
+		category = Cooking,
+		Tags = AnySurfaceCraft;Cooking,
+		OnCreate = WeedModRecipeCode.OnCreate.MakeWeedCookie,
+		inputs
+		{
+			item 50 [weedmod_cxnfu.WeedButter],
+			item 100 tags[base:flour],
+			item 75 [Base.Sugar],
+			item 1 tags[base:egg],
+			item 30 [Base.ChocolateChips],
+		}
+		outputs
+		{
+			item 6 weedmod_cxnfu.WeedCookie,
+		}
+	}
+
+	craftRecipe MakeWeedGummy
+	{
+		timedAction = MixingBowl,
+		time = 45,
+		category = Cooking,
+		Tags = AnySurfaceCraft;Cooking,
+		OnCreate = WeedModRecipeCode.OnCreate.MakeWeedGummy,
+		inputs
+		{
+			item 10 [weedmod_cxnfu.WeedOil],
+			item 1 [*],
+			-fluid 0.2 [JuiceFruitpunch],
+			item 50 [Base.Sugar],
+		}
+		outputs
+		{
+			item 20 weedmod_cxnfu.WeedGummy,
+		}
+	}
+
+	craftRecipe MakeWeedTea
+	{
+		timedAction = MixingBowl,
+		time = 15,
+		category = Cooking,
+		Tags = AnySurfaceCraft;Cooking,
+		OnCreate = WeedModRecipeCode.OnCreate.MakeWeedTea,
+		inputs
+		{
+			item 1 [weedmod_cxnfu.WeedDryBud],
+			item 1 [*],
+			-fluid 0.4 [Water],
+			item 1 [Base.Teabag2],
+			item 10 [Base.Honey],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedTea,
+		}
+	}
+
+	craftRecipe RollJoint
+	{
+		timedAction = Making,
+		time = 30,
+		category = Miscellaneous,
+		Tags = InHandCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.RollJoint,
+		inputs
+		{
+			item 1 [weedmod_cxnfu.WeedDryBud],
+			item 1 [weedmod_cxnfu.WeedRollingPapers],
+			item 1 [weedmod_cxnfu.WeedFilterTips],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedJoint,
+		}
+	}
+
+	craftRecipe RollBlunt
+	{
+		timedAction = Making,
+		time = 45,
+		category = Miscellaneous,
+		Tags = InHandCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.RollBlunt,
+		inputs
+		{
+			item 1 [weedmod_cxnfu.WeedDryBud],
+			item 1 [weedmod_cxnfu.WeedBluntWraps],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedBlunt,
+		}
+	}
+
+	craftRecipe RollSpliff
+	{
+		timedAction = Making,
+		time = 35,
+		category = Miscellaneous,
+		Tags = InHandCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.RollSpliff,
+		inputs
+		{
+			item 1 [weedmod_cxnfu.WeedDryBud],
+			item 1 [Base.CigaretteSingle],
+			item 1 [weedmod_cxnfu.WeedRollingPapers],
+			item 1 [weedmod_cxnfu.WeedFilterTips],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedSpliff,
+		}
+	}
+
+	craftRecipe GrindWeed
+	{
+		timedAction = Making,
+		time = 10,
+		category = Miscellaneous,
+		Tags = InHandCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.GrindWeed,
+		inputs
+		{
+			item 1 [weedmod_cxnfu.WeedWetBud],
+			item 1 [weedmod_cxnfu.WeedGrinder] mode:keep,
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedDryBud,
+		}
+	}
+
+	craftRecipe DryWeed
+	{
+		timedAction = Making,
+		time = 4800,
+		category = Farming,
+		Tags = InHandCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.DryWeed,
+		inputs
+		{
+			item 10 [weedmod_cxnfu.WeedWetBud],
+			item 1 [weedmod_cxnfu.WeedDryingRack] mode:keep,
+		}
+		outputs
+		{
+			item 10 weedmod_cxnfu.WeedDryBud,
+		}
+	}
+
+	craftRecipe MakeHash
+	{
+		timedAction = Making,
+		time = 120,
+		category = Miscellaneous,
+		Tags = InHandCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.MakeHash,
+		inputs
+		{
+			item 28 [weedmod_cxnfu.WeedDryBud],
+			item 1 [weedmod_cxnfu.WeedTrimScissors] mode:keep,
+			item 1 [*],
+			-fluid 2.0 [Water],
+		}
+		outputs
+		{
+			item 3 weedmod_cxnfu.WeedHash,
+		}
+	}
+
+	craftRecipe PressRosin
+	{
+		timedAction = Making,
+		time = 15,
+		category = Miscellaneous,
+		Tags = InHandCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.PressRosin,
+		inputs
+		{
+			item 7 [weedmod_cxnfu.WeedDryBud],
+			item 1 [weedmod_cxnfu.WeedPress] mode:keep,
+			item 1 [Base.RicePaper],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedRosin,
+		}
+	}
+
+	craftRecipe MakeShatter
+	{
+		timedAction = Making,
+		time = 240,
+		category = Miscellaneous,
+		Tags = InHandCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.MakeShatter,
+		inputs
+		{
+			item 28 [weedmod_cxnfu.WeedDryBud],
+			item 20 [Base.LighterFluid],
+			item 1 [weedmod_cxnfu.WeedPress] mode:keep,
+			item 1 [Base.RicePaper],
+		}
+		outputs
+		{
+			item 2 weedmod_cxnfu.WeedShatter,
+		}
+	}
+
+	craftRecipe BuildGrowTent
+	{
+		timedAction = Making,
+		time = 300,
+		category = Farming,
+		Tags = AnySurfaceCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.BuildGrowTent,
+		inputs
+		{
+			item 4 [Base.MetalPipe],
+			item 2 [Base.Tarp],
+			item 1 [Base.DuctTape],
+			item 2 [Base.Twine],
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedGrowTent,
+		}
+	}
+
+	craftRecipe BuildDryingRack
+	{
+		timedAction = MakingHammer_Surface,
+		time = 120,
+		category = Farming,
+		Tags = AnySurfaceCraft,
+		OnCreate = WeedModRecipeCode.OnCreate.BuildDryingRack,
+		inputs
+		{
+			item 6 [Base.Plank],
+			item 12 [Base.Nails],
+			item 2 [Base.Rope],
+			item 1 tags[base:hammer] mode:keep,
+		}
+		outputs
+		{
+			item 1 weedmod_cxnfu.WeedDryingRack,
+		}
+	}
+
+}

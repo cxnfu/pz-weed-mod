@@ -1,5 +1,19 @@
 WeedMod = WeedMod or {}
 
+-- B42.23: algunos eventos legacy ya no existen en esta build. En concreto
+-- Events.OnVehicleCreated es null y su .Add lanzaba
+-- "attempted index: Add of non-table: null", abortando la carga de TODO
+-- este archivo (el loot de vehiculos y lo que sigue nunca corria).
+-- Por eso todo registro de evento de este archivo pasa por esta guarda:
+-- si el evento no existe en la build actual, se omite sin tronar.
+local function WeedMod_AddEvent(event, fn)
+    if event and event.Add then
+        event.Add(fn)
+        return true
+    end
+    return false
+end
+
 local lootTables = {
     KitchenCounter = {
         {item = "weedmod_cxnfu.WeedSeeds", chance = 2},
@@ -158,7 +172,10 @@ function WeedMod_AddLoot(containerType, container)
             elseif entry.item:find("Bud") or entry.item:find("Hash") or entry.item:find("Rosin") or entry.item:find("Shatter") then
                 count = ZombRand(1, 3)
             end
-            container:AddItems(entry.item, count)
+            local okLoot, errLoot = pcall(function() container:AddItems(entry.item, count) end)
+            if not okLoot then
+                print("[WeedMod cxnfu] Aviso: error al meter el loot " .. tostring(entry.item) .. " en un contenedor: " .. tostring(errLoot))
+            end
         end
     end
 end
@@ -171,7 +188,7 @@ function WeedMod_OnFillContainer(containerType, container)
     end
 end
 
-Events.OnFillContainer.Add(WeedModLog.safe("OnFillContainer", WeedMod_OnFillContainer))
+WeedMod_AddEvent(Events.OnFillContainer, WeedModLog.safe("OnFillContainer", WeedMod_OnFillContainer))
 
 local zombieLoot = {
     {item = "weedmod_cxnfu.WeedJoint", chance = 8},
@@ -181,12 +198,43 @@ local zombieLoot = {
     {item = "weedmod_cxnfu.WeedGummy", chance = 3},
 }
 
-Events.OnZombieDead.Add(WeedModLog.safe("OnZombieDead", function(zombie)
+-- B42.23 ronda 4 (log completo 2026-12-30_04-00): la via anterior
+-- (InventoryItemFactory.CreateItem) NO es valida en este contexto:
+-- en el Lua de servidor de B42.23 el global InventoryItemFactory es
+-- null y el handler tronaba 16 veces con
+-- "attempted index: CreateItem of non-table: null" (la factory ni
+-- se invocaba; el loot de zombis nunca caia). La via verificada en
+-- el Lua vanilla de esta misma instalacion es la sobrecarga con
+-- string de AddWorldInventoryItem, que crea el item internamente:
+-- server/ClientCommands.lua:133,136 la usa tal cual
+-- (sq:AddWorldInventoryItem("Base.TreeBranch2", 0, 0, 0)) y
+-- shared/Items/SpawnItems.lua:116-121 igual; el global instanceItem
+-- tambien existe en este contexto (SpawnItems.lua:48-49 y el propio
+-- A-Life en ALifeCombatStrike.lua:339-348), pero la sobrecarga
+-- string no necesita crear el item aparte. Ningun archivo vanilla
+-- de servidor revisado referencia InventoryItemFactory (0 hits en
+-- WorldFiller, ClientCommands, SFarmingSystem y SpawnItems).
+-- La sobrecarga string tambien existe en B41: este arreglo vale
+-- para la raiz y para 42. Se mantiene el pcall por item: si la
+-- creacion devuelve null o lanza, se avisa con el nombre y se sigue
+-- con el resto del loot de ese zombi.
+local function WeedMod_DropLootItem(square, fullType)
+    local ok, result = pcall(function()
+        return square:AddWorldInventoryItem(fullType, 0, 0, 0)
+    end)
+    if not ok then
+        print("[WeedMod cxnfu] Aviso: error al crear el loot " .. tostring(fullType) .. ": " .. tostring(result))
+    elseif result == nil then
+        print("[WeedMod cxnfu] Aviso: AddWorldInventoryItem devolvio null para " .. tostring(fullType) .. "; ese loot se salta")
+    end
+end
+
+WeedMod_AddEvent(Events.OnZombieDead, WeedModLog.safe("OnZombieDead", function(zombie)
     for _, entry in ipairs(zombieLoot) do
         if ZombRand(100) < entry.chance then
             local square = zombie:getSquare()
             if square then
-                square:AddWorldInventoryItem(entry.item, 0, 0, 0)
+                WeedMod_DropLootItem(square, entry.item)
             end
         end
     end
@@ -206,7 +254,7 @@ local vehicleLoot = {
     },
 }
 
-Events.OnVehicleCreated.Add(WeedModLog.safe("OnVehicleCreated", function(vehicle)
+WeedMod_AddEvent(Events.OnVehicleCreated, WeedModLog.safe("OnVehicleCreated", function(vehicle)
     local script = vehicle:getScript()
     if not script then return end
     local name = script:getName()
@@ -221,11 +269,15 @@ Events.OnVehicleCreated.Add(WeedModLog.safe("OnVehicleCreated", function(vehicle
     end
 end))
 
+if not Events.OnVehicleCreated then
+    print("[WeedMod cxnfu] Aviso: Events.OnVehicleCreated no existe en esta build; el loot de vehiculos queda desactivado (el resto del mod sigue)")
+end
+
 function WeedMod_IsCompatibleWithZombieBuddy()
     return getActivatedMods():contains("ZombieBuddy") or getActivatedMods():contains("PointView")
 end
 
-Events.OnGameBoot.Add(function()
+WeedMod_AddEvent(Events.OnGameBoot, function()
     if WeedMod_IsCompatibleWithZombieBuddy() then
         print("[WeedMod cxnfu] ZombieBuddy/PointView detectado - tablas de loot extendidas activadas")
     end

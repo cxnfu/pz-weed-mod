@@ -156,3 +156,41 @@ end
 Events.OnGameBoot.Add(function()
     print("[WeedMod cxnfu] Cargado - Build 41/42 compatible")
 end)
+
+-- ============================================================
+-- Callbacks OnCreate para Build 42 (craftRecipe)
+-- En B42 el OnCreate de un craftRecipe se escribe como ruta Lua
+-- con puntos (OnCreate = WeedModRecipeCode.OnCreate.<Receta>) y la
+-- funcion recibe (craftRecipeData, character), a diferencia del
+-- OnCreate legacy de B41, que recibe (items, result, player).
+-- Las funciones legacy WeedMod_OnCreate* de arriba solo otorgan XP,
+-- asi que estas envolturas las reutilizan tal cual con el personaje
+-- de B42. Las recetas legacy de B41 siguen usando las originales.
+-- ============================================================
+WeedModRecipeCode = WeedModRecipeCode or {}
+WeedModRecipeCode.OnCreate = WeedModRecipeCode.OnCreate or {}
+
+local function WeedMod_AsB42OnCreate(legacyFn)
+    return function(craftRecipeData, character)
+        if character then
+            legacyFn(nil, nil, character)
+        end
+    end
+end
+
+WeedModRecipeCode.OnCreate.MakeWeedButter = WeedMod_AsB42OnCreate(WeedMod_OnCreateButter)
+WeedModRecipeCode.OnCreate.MakeWeedOil = WeedMod_AsB42OnCreate(WeedMod_OnCreateOil)
+WeedModRecipeCode.OnCreate.MakeWeedBrownie = WeedMod_AsB42OnCreate(WeedMod_OnCreateBrownie)
+WeedModRecipeCode.OnCreate.MakeWeedCookie = WeedMod_AsB42OnCreate(WeedMod_OnCreateCookie)
+WeedModRecipeCode.OnCreate.MakeWeedGummy = WeedMod_AsB42OnCreate(WeedMod_OnCreateGummy)
+WeedModRecipeCode.OnCreate.MakeWeedTea = WeedMod_AsB42OnCreate(WeedMod_OnCreateTea)
+WeedModRecipeCode.OnCreate.RollJoint = WeedMod_AsB42OnCreate(WeedMod_OnRollJoint)
+WeedModRecipeCode.OnCreate.RollBlunt = WeedMod_AsB42OnCreate(WeedMod_OnRollBlunt)
+WeedModRecipeCode.OnCreate.RollSpliff = WeedMod_AsB42OnCreate(WeedMod_OnRollSpliff)
+WeedModRecipeCode.OnCreate.GrindWeed = WeedMod_AsB42OnCreate(WeedMod_OnGrindWeed)
+WeedModRecipeCode.OnCreate.DryWeed = WeedMod_AsB42OnCreate(WeedMod_OnDryWeed)
+WeedModRecipeCode.OnCreate.MakeHash = WeedMod_AsB42OnCreate(WeedMod_OnMakeHash)
+WeedModRecipeCode.OnCreate.PressRosin = WeedMod_AsB42OnCreate(WeedMod_OnPressRosin)
+WeedModRecipeCode.OnCreate.MakeShatter = WeedMod_AsB42OnCreate(WeedMod_OnMakeShatter)
+WeedModRecipeCode.OnCreate.BuildGrowTent = WeedMod_AsB42OnCreate(WeedMod_OnBuildGrowTent)
+WeedModRecipeCode.OnCreate.BuildDryingRack = WeedMod_AsB42OnCreate(WeedMod_OnBuildDryingRack)
