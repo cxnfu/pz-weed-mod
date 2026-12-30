@@ -783,213 +783,230 @@ module weedmod_cxnfu
 	/*************************************************************
 	 * RECETAS DE COCINA
 	 *************************************************************/
-	
+
 	recipe MakeWeedButter
 	{
-		WeedButter,
-		Time = 120,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=14;Butter=500;Water=200,
-		Result = WeedButter,
-		Category = Cooking,
-		Sound = Cooking,
-		OnCreate = WeedMod_OnCreateButter,
+		WeedDryBud=14,
+		Butter=500,
+		Water=200,
+		Result:WeedButter,
+		Time:120,
+		NeedToBeLearn:false,
+		Category:Cooking,
+		Sound:Cooking,
+		OnCreate:WeedMod_OnCreateButter,
 	}
 
 	recipe MakeWeedOil
 	{
-		WeedOil,
-		Time = 90,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=7;VegetableOil=250,
-		Result = WeedOil,
-		Category = Cooking,
-		Sound = Cooking,
-		OnCreate = WeedMod_OnCreateOil,
+		WeedDryBud=7,
+		VegetableOil=250,
+		Result:WeedOil,
+		Time:90,
+		NeedToBeLearn:false,
+		Category:Cooking,
+		Sound:Cooking,
+		OnCreate:WeedMod_OnCreateOil,
 	}
 
 	recipe MakeWeedBrownie
 	{
-		WeedBrownie,
-		Time = 60,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedButter=100;Flour=200;Sugar=150;Egg=2;Cocoa=30;BakingPowder=5,
-		Result = WeedBrownie,
-		Category = Cooking,
-		Sound = Cooking,
-		OnCreate = WeedMod_OnCreateBrownie,
+		WeedButter=100,
+		Flour=200,
+		Sugar=150,
+		Egg=2,
+		Cocoa=30,
+		BakingPowder=5,
+		Result:WeedBrownie,
+		Time:60,
+		NeedToBeLearn:false,
+		Category:Cooking,
+		Sound:Cooking,
+		OnCreate:WeedMod_OnCreateBrownie,
 	}
 
 	recipe MakeWeedCookie
 	{
-		WeedCookie,
-		Time = 30,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedButter=50;Flour=100;Sugar=75;Egg=1;ChocolateChips=30,
-		Result = WeedCookie,
-		Count = 6,
-		Category = Cooking,
-		Sound = Cooking,
-		OnCreate = WeedMod_OnCreateCookie,
+		WeedButter=50,
+		Flour=100,
+		Sugar=75,
+		Egg=1,
+		ChocolateChips=30,
+		Result:WeedCookie=6,
+		Time:30,
+		NeedToBeLearn:false,
+		Category:Cooking,
+		Sound:Cooking,
+		OnCreate:WeedMod_OnCreateCookie,
 	}
 
 	recipe MakeWeedGummy
 	{
-		WeedGummy,
-		Time = 45,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedOil=10;Gelatin=20;FruitJuice=200;Sugar=50,
-		Result = WeedGummy,
-		Count = 20,
-		Category = Cooking,
-		Sound = Cooking,
-		OnCreate = WeedMod_OnCreateGummy,
+		WeedOil=10,
+		Gelatin=20,
+		FruitJuice=200,
+		Sugar=50,
+		Result:WeedGummy=20,
+		Time:45,
+		NeedToBeLearn:false,
+		Category:Cooking,
+		Sound:Cooking,
+		OnCreate:WeedMod_OnCreateGummy,
 	}
 
 	recipe MakeWeedTea
 	{
-		WeedTea,
-		Time = 15,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=1;Water=400;TeaBag=1;Honey=10,
-		Result = WeedTea,
-		Category = Cooking,
-		Sound = Cooking,
-		OnCreate = WeedMod_OnCreateTea,
+		WeedDryBud=1,
+		Water=400,
+		TeaBag=1,
+		Honey=10,
+		Result:WeedTea,
+		Time:15,
+		NeedToBeLearn:false,
+		Category:Cooking,
+		Sound:Cooking,
+		OnCreate:WeedMod_OnCreateTea,
 	}
 
 	/*************************************************************
 	 * RECETAS DE FABRICACIÓN
 	 *************************************************************/
-	
+
 	recipe RollJoint
 	{
-		WeedJoint,
-		Time = 30,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=0.5;WeedRollingPapers=1;WeedFilterTips=1,
-		Result = WeedJoint,
-		Category = Drug,
-		Sound = Craft,
-		OnCreate = WeedMod_OnRollJoint,
+		WeedDryBud=0.5,
+		WeedRollingPapers=1,
+		WeedFilterTips=1,
+		Result:WeedJoint,
+		Time:30,
+		NeedToBeLearn:false,
+		Category:Drug,
+		Sound:Craft,
+		OnCreate:WeedMod_OnRollJoint,
 	}
 
 	recipe RollBlunt
 	{
-		WeedBlunt,
-		Time = 45,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=1.0;WeedBluntWraps=1,
-		Result = WeedBlunt,
-		Category = Drug,
-		Sound = Craft,
-		OnCreate = WeedMod_OnRollBlunt,
+		WeedDryBud=1.0,
+		WeedBluntWraps=1,
+		Result:WeedBlunt,
+		Time:45,
+		NeedToBeLearn:false,
+		Category:Drug,
+		Sound:Craft,
+		OnCreate:WeedMod_OnRollBlunt,
 	}
 
 	recipe RollSpliff
 	{
-		WeedSpliff,
-		Time = 35,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=0.4;Cigarettes=1;WeedRollingPapers=1;WeedFilterTips=1,
-		Result = WeedSpliff,
-		Category = Drug,
-		Sound = Craft,
-		OnCreate = WeedMod_OnRollSpliff,
+		WeedDryBud=0.4,
+		Cigarettes=1,
+		WeedRollingPapers=1,
+		WeedFilterTips=1,
+		Result:WeedSpliff,
+		Time:35,
+		NeedToBeLearn:false,
+		Category:Drug,
+		Sound:Craft,
+		OnCreate:WeedMod_OnRollSpliff,
 	}
 
 	recipe GrindWeed
 	{
-		WeedDryBud,
-		Time = 10,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedWetBud=1;WeedGrinder=1,
-		Result = WeedDryBud,
-		Count = 1,
-		Category = Drug,
-		Sound = Craft,
-		OnCreate = WeedMod_OnGrindWeed,
+		WeedWetBud=1,
+		keep WeedGrinder,
+		Result:WeedDryBud=1,
+		Time:10,
+		NeedToBeLearn:false,
+		Category:Drug,
+		Sound:Craft,
+		OnCreate:WeedMod_OnGrindWeed,
 	}
 
 	recipe DryWeed
 	{
-		WeedDryBud,
-		Time = 4800,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedWetBud=10;WeedDryingRack=1,
-		Result = WeedDryBud,
-		Count = 10,
-		Category = Farming,
-		Sound = Craft,
-		OnCreate = WeedMod_OnDryWeed,
+		WeedWetBud=10,
+		keep WeedDryingRack,
+		Result:WeedDryBud=10,
+		Time:4800,
+		NeedToBeLearn:false,
+		Category:Farming,
+		Sound:Craft,
+		OnCreate:WeedMod_OnDryWeed,
 	}
 
 	recipe MakeHash
 	{
-		WeedHash,
-		Time = 120,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=28;WeedTrimScissors=1;Ice=500;Water=2000,
-		Result = WeedHash,
-		Count = 3,
-		Category = Drug,
-		Sound = Craft,
-		OnCreate = WeedMod_OnMakeHash,
+		WeedDryBud=28,
+		keep WeedTrimScissors,
+		Ice=500,
+		Water=2000,
+		Result:WeedHash=3,
+		Time:120,
+		NeedToBeLearn:false,
+		Category:Drug,
+		Sound:Craft,
+		OnCreate:WeedMod_OnMakeHash,
 	}
 
 	recipe PressRosin
 	{
-		WeedRosin,
-		Time = 15,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=7;WeedPress=1;ParchmentPaper=1,
-		Result = WeedRosin,
-		Count = 1,
-		Category = Drug,
-		Sound = Craft,
-		OnCreate = WeedMod_OnPressRosin,
+		WeedDryBud=7,
+		keep WeedPress,
+		ParchmentPaper=1,
+		Result:WeedRosin=1,
+		Time:15,
+		NeedToBeLearn:false,
+		Category:Drug,
+		Sound:Craft,
+		OnCreate:WeedMod_OnPressRosin,
 	}
 
 	recipe MakeShatter
 	{
-		WeedShatter,
-		Time = 240,
-		NeedToBeLearn = FALSE,
-		Ingredients = WeedDryBud=28;Butane=500;WeedPress=1;ParchmentPaper=1,
-		Result = WeedShatter,
-		Count = 2,
-		Category = Drug,
-		Sound = Craft,
-		OnCreate = WeedMod_OnMakeShatter,
-		Dangerous = TRUE,
+		WeedDryBud=28,
+		Butane=500,
+		keep WeedPress,
+		ParchmentPaper=1,
+		Result:WeedShatter=2,
+		Time:240,
+		NeedToBeLearn:false,
+		Category:Drug,
+		Sound:Craft,
+		OnCreate:WeedMod_OnMakeShatter,
+		Dangerous:true,
 	}
 
 	/*************************************************************
 	 * RECETAS DE EQUIPO
 	 *************************************************************/
-	
+
 	recipe BuildGrowTent
 	{
-		WeedGrowTent,
-		Time = 300,
-		NeedToBeLearn = FALSE,
-		Ingredients = MetalPipe=4;Tarp=2;DuctTape=1;Zipper=2,
-		Result = WeedGrowTent,
-		Category = Farming,
-		Sound = Hammering,
-		OnCreate = WeedMod_OnBuildGrowTent,
+		MetalPipe=4,
+		Tarp=2,
+		DuctTape=1,
+		Zipper=2,
+		Result:WeedGrowTent,
+		Time:300,
+		NeedToBeLearn:false,
+		Category:Farming,
+		Sound:Hammering,
+		OnCreate:WeedMod_OnBuildGrowTent,
 	}
 
 	recipe BuildDryingRack
 	{
-		WeedDryingRack,
-		Time = 120,
-		NeedToBeLearn = FALSE,
-		Ingredients = WoodenPlank=6;Nails=12;Rope=2;Hammer=1,
-		Result = WeedDryingRack,
-		Category = Farming,
-		Sound = Hammering,
-		OnCreate = WeedMod_OnBuildDryingRack,
+		WoodenPlank=6,
+		Nails=12,
+		Rope=2,
+		keep Hammer,
+		Result:WeedDryingRack,
+		Time:120,
+		NeedToBeLearn:false,
+		Category:Farming,
+		Sound:Hammering,
+		OnCreate:WeedMod_OnBuildDryingRack,
 	}
 
 }

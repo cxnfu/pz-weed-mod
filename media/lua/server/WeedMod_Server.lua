@@ -181,7 +181,7 @@ local zombieLoot = {
     {item = "weedmod_cxnfu.WeedGummy", chance = 3},
 }
 
-Events.OnZombieDead.Add(WeedModLog.safe("OnZombieDead", function(zombie))
+Events.OnZombieDead.Add(WeedModLog.safe("OnZombieDead", function(zombie)
     for _, entry in ipairs(zombieLoot) do
         if ZombRand(100) < entry.chance then
             local square = zombie:getSquare()
@@ -206,7 +206,7 @@ local vehicleLoot = {
     },
 }
 
-Events.OnVehicleCreated.Add(WeedModLog.safe("OnVehicleCreated", function(vehicle))
+Events.OnVehicleCreated.Add(WeedModLog.safe("OnVehicleCreated", function(vehicle)
     local script = vehicle:getScript()
     if not script then return end
     local name = script:getName()

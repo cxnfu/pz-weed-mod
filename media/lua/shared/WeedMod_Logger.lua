@@ -24,7 +24,7 @@ end
 
 local function writeLine(line)
     print(line)
-    local ok, writer = pcall(getFileWriter, LOG_FILE, true, true)
+    local ok, writer = pcall(function() return getModStorage():writer(LOG_FILE) end)
     if ok and writer then
         pcall(function()
             writer:write(line .. "\r\n")

@@ -67,12 +67,12 @@ function WeedMod_OnEatEdible(item, player, uses)
     HaloTextHelper.addTextWithArrow(player, getText("UI_WeedMod_Effect_Edible"), true, 0.2, 0.8, 0.4)
 end
 
-Events.OnCreatePlayer.Add(WeedModLog.safe("OnCreatePlayer", function(playerNum, player))
+Events.OnCreatePlayer.Add(WeedModLog.safe("OnCreatePlayer", function(playerNum, player)
     player:getModData().weedMod_tolerance = 0
     player:getModData().weedMod_lastSmoke = 0
 end))
 
-Events.OnPlayerUpdate.Add(WeedModLog.safe("OnPlayerUpdate", function(player))
+Events.OnPlayerUpdate.Add(WeedModLog.safe("OnPlayerUpdate", function(player)
     local md = player:getModData()
     if md.weedMod_tolerance and md.weedMod_tolerance > 0 then
         md.weedMod_tolerance = math.max(0, md.weedMod_tolerance - 0.0001)
